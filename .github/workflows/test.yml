@@ -18,6 +18,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
+      - name: Create local.properties
+        run: |
+          echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > local.properties
       - name: Build With Gradle
         run: |
           chmod +x gradlew
